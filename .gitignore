@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+*.log
+.DS_Store
+Thumbs.db
+public/assets/hachipet/*
+!public/assets/hachipet/anime/
+public/assets/hachipet/anime/*
+!public/assets/hachipet/anime/noodle_held.png
+!public/assets/hachipet/anime/noodle_panic.png

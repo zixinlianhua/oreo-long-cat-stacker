@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>宇宙级奥利奥长猫 · OREOREREREORE!</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD Bar (shown during gameplay) -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div class="stat-pill score-pill">
+            <span class="label">得分</span>
+            <span id="hud-score" class="value">0</span>
+          </div>
+          <div class="stat-pill layer-pill">
+            <span class="label">层数</span>
+            <span id="hud-layers" class="value">0</span>
+          </div>
+          <div class="stat-pill lives-pill" id="hud-lives" title="剩余猫爪">
+            <span class="life-on">♥</span><span class="life-on">♥</span><span class="life-on">♥</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hud-next-piece" class="piece-badge">
+            <span class="piece-dots" id="hud-piece-dots"></span>
+            <span class="piece-name" id="hud-piece-name">奥利奥</span>
+            <span class="piece-trait" id="hud-piece-trait">稳</span>
+            <span class="top-surface-chip" id="hud-top-face" title="当前塔顶接触面">塔顶: ⚫奥</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mute" class="icon-btn" title="音效开关">🔊</button>
+          <button id="btn-restart-mini" class="icon-btn" title="重开">↻</button>
+        </div>
+      </div>
+
+      <!-- Real-time Long Cat Name Ticker -->
+      <div id="name-ticker" class="name-ticker hidden">
+        <div class="ticker-header">
+          <span class="ticker-tag">当前长猫真名</span>
+          <span id="hud-combo" class="combo-badge hidden">连击 x2</span>
+        </div>
+        <div id="hud-oreo-en" class="oreo-en">ORE</div>
+        <div id="hud-oreo-cn" class="oreo-cn">奥利奥长猫</div>
+      </div>
+
+      <!-- Floating 180° Flip Button (handy for mobile / trackpad players) -->
+      <button id="btn-flip" class="flip-fab hidden" title="空中 180° 翻转 (右键 / E / F / Shift / ↑)">
+        <span class="flip-icon">↻</span>
+        <span class="flip-label">翻面</span>
+      </button>
+
+      <!-- Panoramic End-of-Game Tour Banner (Top -> Bottom -> Top) -->
+      <div id="tour-banner" class="tour-banner hidden">
+        <span id="tour-stage-text">⬇️ 全景巡礼：从塔顶一路看到 0 km 草地…</span>
+        <button id="btn-skip-tour" class="tour-skip-btn">跳过巡礼 →</button>
+      </div>
+
+      <!-- Start Overlay -->
+      <div id="start-screen" class="overlay">
+        <div class="panel start-panel">
+          <div class="title-badge">从草地出发，叠到宇宙尽头</div>
+          <h1 class="game-title">奥利奥长猫</h1>
+          <p class="game-subtitle">看准时机放下饼干，每叠一层，猫就长一截。</p>
+
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="combo">
+              <span class="mode-title">🍪 全家桶模式</span>
+              <span class="mode-desc">整块叠，翻面换夹心</span>
+            </button>
+            <button class="mode-btn" data-mode="pure">
+              <span class="mode-title">⚫⚪ 纯粹 O/RE 模式</span>
+              <span class="mode-desc">一片饼干，一层奶油</span>
+            </button>
+          </div>
+
+          <details class="play-guide">
+            <summary>怎么叠得更稳？</summary>
+            <p>🍪 饼干碰饼干会滑，尽量对准正中。</p>
+            <p>🥛 奶油能粘住饼干，连叠太多会晃。</p>
+            <p>↻ 放下前点「翻面」或按 E，让奶油朝下。</p>
+          </details>
+
+          <div class="record-banner" id="start-best-record">历史最高纪录：0 层 · 0 km</div>
+
+          <button id="btn-start" class="primary-btn">开始摞哈基米！</button>
+          <p class="hint-text">点击画面或按空格放下 · 右键或 E 翻面</p>
+          <details class="credits">
+            <summary>灵感、素材与许可</summary>
+            <p>灵感来自 <a href="https://www.bilibili.com/video/BV1U7Sxz8E3V/" target="_blank" rel="noopener noreferrer">基基基基米桌宠开源分享喵！</a>。最初的「长长长长基米」梗图作者待考。</p>
+            <p>角色原案 <a href="https://space.bilibili.com/4168597" target="_blank" rel="noopener noreferrer">@ZipZipPipe</a>。两张长猫立绘由 <a href="https://github.com/Hajimi0721owo/HachiPet" target="_blank" rel="noopener noreferrer">Hajimi0721owo 和 HachiPet 贡献者</a>改编。本作对其分层裁切、调整身体曲线、延伸袖口并添加表情与饼干堆叠效果。</p>
+            <p>上述美术与改编沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>。非商业同人作品，与相关品牌无隶属关系。</p>
+            <a href="https://github.com/zixinlianhua/oreo-long-cat-stacker" target="_blank" rel="noopener noreferrer">项目仓库与下载</a>
+            <!-- embedded-notices -->
+          </details>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay (with Full-Tower Overview Canvas!) -->
+      <div id="gameover-screen" class="overlay hidden">
+        <div class="panel gameover-panel">
+          <div class="go-layout">
+            <!-- Left: Full Long-Cat Overview Poster -->
+            <div class="go-preview-col">
+              <div class="preview-frame">
+                <canvas id="go-full-preview"></canvas>
+              </div>
+              <button id="btn-save-poster" class="secondary-btn save-poster-btn">📥 保存长猫全图</button>
+            </div>
+
+            <!-- Right: Stats, Recipe & Gemini.cpp Easter Egg -->
+            <div class="go-info-col">
+              <div class="title-badge gameover-badge" id="go-zone-badge">超越可观测宇宙</div>
+              <h2 class="go-title" id="go-cat-title">银河系级·极厚奶油长猫</h2>
+              <p class="go-quote" id="go-quote">「本猫已经变成奥利奥长猫了喵！」</p>
+
+              <div class="go-stats">
+                <div class="go-stat">
+                  <span class="go-stat-label">最终得分</span>
+                  <span class="go-stat-value" id="go-score">0</span>
+                </div>
+                <div class="go-stat">
+                  <span class="go-stat-label">堆叠层数</span>
+                  <span class="go-stat-value" id="go-layers">0</span>
+                </div>
+                <div class="go-stat">
+                  <span class="go-stat-label">猫猫总长</span>
+                  <span class="go-stat-value" id="go-altitude">0 km</span>
+                </div>
+                <div class="go-stat">
+                  <span class="go-stat-label">最高连击</span>
+                  <span class="go-stat-value" id="go-max-combo">0</span>
+                </div>
+              </div>
+
+              <div class="go-name-box">
+                <div class="go-name-label">本局专属奥利奥配方（<span id="go-slice-count">0</span> 片）</div>
+                <div class="go-name-en" id="go-name-en">OREO</div>
+                <div class="go-name-cn" id="go-name-cn">奥利奥长猫</div>
+              </div>
+
+              <pre class="gemini-cpp-box" id="go-gemini-cpp">// Gemini.cpp :: OreoStackOverflow
+[ 极其 喵 0x00 极其 喵 ]
+[ 喵 极其 (=ω=) 喵 极其 ]
+[ 喵 404 极其 喵 极其 ]</pre>
+
+              <div class="go-actions">
+                <button id="btn-retry" class="primary-btn">再来一局！</button>
+                <button id="btn-menu" class="secondary-btn">切换模式</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
