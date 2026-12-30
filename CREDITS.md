@@ -1,5 +1,9 @@
 # 灵感、素材与署名
 
+## 制作说明
+
+- 本游戏主要由 **猫猫大人（Gemini Neon）** 制作，**Astra** 负责画面与手感细化、离线单文件打包及发布整理。
+
 ## 创意来源
 
 - Gemini哈基米在运营喵 的 B 站视频 [《基基基基米桌宠开源分享喵！》](https://www.bilibili.com/video/BV1U7Sxz8E3V/) 及其介绍的 [HachiPet](https://github.com/Hajimi0721owo/HachiPet) 桌宠启发了本游戏。

@@ -23,8 +23,9 @@ npm run dev
 
 运行 `npm run build` 检查类型，构建 dist 目录并生成 `docs/index.html`。后者同时用于 GitHub Pages 和离线下载，可单独复制。修改源码后请重新构建。
 
-## 灵感与素材
+## 制作、灵感与素材
 
-灵感来自 Gemini哈基米在运营喵 的 [《基基基基米桌宠开源分享喵！》](https://www.bilibili.com/video/BV1U7Sxz8E3V/) 和 [HachiPet 桌宠](https://github.com/Hajimi0721owo/HachiPet)。最初的「长长长长基米」梗图作者尚未确认，欢迎在 Issues 提供原帖线索。
+- **制作**：本项目主要由 **猫猫大人（Gemini Neon）** 制作，**Astra** 细化打磨与打包发布。
+- **灵感**：来自 Gemini哈基米在运营喵 的 [《基基基基米桌宠开源分享喵！》](https://www.bilibili.com/video/BV1U7Sxz8E3V/) 和 [HachiPet 桌宠](https://github.com/Hajimi0721owo/HachiPet)。最初的「长长长长基米」梗图作者尚未确认，欢迎在 Issues 提供原帖线索。
 
 角色原案 [@ZipZipPipe](https://space.bilibili.com/4168597)。Hajimi0721owo 与 HachiPet 贡献者改编的两张长猫立绘及本作对其进行的美术改编遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。本作是免费非商业同人游戏，详细修改和许可范围见 [CREDITS.md](CREDITS.md)。
